@@ -1,4 +1,4 @@
-# Exercise #12: Patching Workflows
+# Exercise #2: Patching Workflows
 
 During this exercise, you will
 
