@@ -8,7 +8,16 @@
         }
     },
     "forwardPorts": [8080, 7233],
-    "postAttachCommand": "nohup temporal server start-dev --ui-port 8080 > /tmp/temporal.log 2>&1 &",
+    "portsAttributes": {
+        "8080": {
+            "label": "Temporal UI",
+            "onAutoForward": "openBrowser"
+        },
+        "7233": {
+            "label": "Temporal Server"
+        }
+    },
+    "postStartCommand": "nohup temporal server start-dev --ui-port 8080 > /tmp/temporal.log 2>&1 &",
     "remoteEnv": {
         "PROMPT_DIRTRIM": "2"
     }
