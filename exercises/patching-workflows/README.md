@@ -15,15 +15,17 @@ the complete version in the `solution` subdirectory.
 
 ## Part A: Run a Workflow to Completion
 
+1. Start the Temporal Server with `temporal server start-dev`
+   1. On the Exercise Environment, click `ports`, find Port 8233, and click the Globe icon to open the Web UI.
 1. Change directories to the `exercises/version-workflow/practice` directory.
-   1. If you're in the GitPod environment you can run `ex1`
+   1. If you're in the exercise environment you can run `ex1`
 1. Run `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"`
    in a terminal to start a Worker
-   1. If you're in the GitPod environment, you can run `ex1w`
+   1. If you're in the exercise environment, you can run `ex1w`
 1. Run `mvn clean compile exec:java -Dexec.mainClass="getversion.Starter" -Dexec.args="a100"`
    in another terminal. This will start a Workflow that processes the loan for
    customer ID `a100`.
-   1. If you're in the GitPod environment, you can run `ex1st`
+   1. If you're in the exercise environment, you can run `ex1st`
 1. Let this Workflow run to completion. This customer has a loan
    with 10 payments, and since the Workflow in this exercise uses
    a Timer to add a three-second delay between each payment, it
@@ -37,9 +39,9 @@ the complete version in the `solution` subdirectory.
       --workflow-id loan-processing-workflow-customer-a100 \
       --output json > history_for_original_execution.json
    ```
-   - You an also use the `ex1h` command within the GitPod environment to save yourself some typing.
+   - You an also use the `ex1h` command within the exercise environment to save yourself some typing.
    - **NOTE** You can also download the event history from the Web UI, however, this
-     is currently not supported in the GitPod environment. To download the
+     is currently not supported in the exercise environment. To download the
      history navigate to the **Event History** section
    of the detail page for this execution, and then click the
    **Download** button just above the table showing the Event History.
@@ -56,9 +58,9 @@ the complete version in the `solution` subdirectory.
 1. Compile the code with `mvn clean compile`
 1. Restart the Worker by pressing Ctrl-C in the terminal window
    from step 1 and running the `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"` command again
-   1. If you're in the GitPod environment, you can run `ex1w`
+   1. If you're in the exercise environment, you can run `ex1w`
 1. Run the Workflow again: `mvn clean compile exec:java -Dexec.mainClass="getversion.Starter" -Dexec.args="a100"`
-   1. If you're in the GitPod environment, you can run `ex1st`
+   1. If you're in the exercise environment, you can run `ex1st`
 1. Use the Web UI to verify that the Workflow Execution from the
    previous step is running before proceeding with the next part
    of this exercise.
@@ -77,7 +79,7 @@ the complete version in the `solution` subdirectory.
 1. Compile the code with `mvn clean compile`
 1. Restart the Worker by then running the
    `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"` command again.
-   1. If you're in the GitPod environment, you can run `ex1w`
+   1. If you're in the exercise environment, you can run `ex1w`
 1. The change you just made to the Workflow logic takes effect immediately, although
    the Worker immediately begins using the updated code you
    deployed, it may take up to 90 seconds before that is
@@ -158,7 +160,7 @@ is `1`.
    the previous execution.
 1. Restart the Worker by pressing Ctrl-C in the terminal
    window where you started it and then running the `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"` command again.
-   1. If you're in the GitPod environment, you can run `ex1w`
+   1. If you're in the exercise environment, you can run `ex1w`
 1. Return to the detail page for this Workflow Execution
 1. Click the downward-facing arrow to the right of the
    **Request Cancellation** menu near the upper-right portion of
