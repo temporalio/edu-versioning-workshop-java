@@ -15,13 +15,15 @@ the complete version in the `solution` subdirectory.
 
 ## Part A: Configure a Worker for Versioning and Mark a Workflow as Pinned
 
-1. Edit the `LoanProcessingWorker.java` file. This file contains a Temporal Worker that
+1. Start the Temporal Server with `temporal server start-dev`
+   - On the Exercise Environment, click `ports`, find Port 8233, and click the Globe icon to open the Web UI.
+2. Edit the `LoanProcessingWorker.java` file. This file contains a Temporal Worker that
    looks and behaves the same as a Worker without Worker Versioning enabled,
    with the exception of some additional parameters provided to
    `WorkerOptions.newBuilder()`. Of these, `.setUseVersioning(true)` should always be enabled
    to use Worker Versioning, and `setVersion()`, and
    `.setDefaultVersioningBehavior()` should be configured every time.
-2. In Java, `setVersion()` is a composite of two fields. For this Exercise, you do
+3. In Java, `setVersion()` is a composite of two fields. For this Exercise, you do
    not need to edit the deployment name, which has been
    set to `"worker_versioning_demo"`, a descriptive name. You need to assign a
    Build ID, which should be a version string like `'1.0'`. You also need to provide
@@ -30,13 +32,13 @@ the complete version in the `solution` subdirectory.
    Workflows handled by this Worker will default to automatically running on
    your newest code revision, or will remain Pinned until being migrated
    manually. For now, set it to `VersioningBehavior.PINNED`.
-3. Start your Worker by running `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"`.
+4. Start your Worker by running `mvn clean compile exec:java -Dexec.mainClass="getversion.LoanProcessingWorker"`.
    You should receive output containing your Build ID:
 
    ```
    2025/07/22 14:33:23 INFO  Started Worker Namespace default TaskQueue loan-processing-workflow-taskqueue WorkerID 80416@Kavorka.local@ BuildID 1.0
    ```
-4. In another terminal, run `temporal worker deployment describe --name="worker_versioning_demo"` to get some metadata returned from your running Worker. This should also return your Build ID:
+5. In another terminal, run `temporal worker deployment describe --name="worker_versioning_demo"` to get some metadata returned from your running Worker. This should also return your Build ID:
    
    ```
    Worker Deployment:
@@ -47,7 +49,7 @@ the complete version in the `solution` subdirectory.
          DeploymentName      BuildId  DrainageStatus    CreateTime
      worker_versioning_demo  1.0      unspecified     17 seconds ago
    ```
-5. Next, run `mvn clean compile exec:java -Dexec.mainClass="getversion.Starter" -Dexec.args="a100"`
+6. Next, run `mvn clean compile exec:java -Dexec.mainClass="getversion.Starter" -Dexec.args="a100"`
    to kick off a Workflow. You can check the Temporal Web UI to ensure that it is running normally.
 
 ## Part B: Move a Pinned Workflow to a new Version
